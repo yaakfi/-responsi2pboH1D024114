@@ -1,0 +1,31 @@
+﻿SOAL PENGAYAAN (Refleksi Polimorfisme)
+Jawablah pertanyaan berikut:
+1. Apa yang dimaksud dengan polimorfisme dalam OOP? Jelaskan bagaimana metode override bekerja.
+2. Mengapa array bertipe DefaultMesin dapat menyimpan objek MesinMotor dan MesinTraktor?
+3. Apa perbedaan override dan overload?
+4. Apa keuntungan menggunakan polimorfisme dalam sistem inventaris seperti contoh di atas?
+5. Bagaimana cara kerja dynamic dispatch pada Java saat memanggil method override?
+
+Jawaban:
+1. Polimorfisme = satu variabel bisa merujuk ke banyak bentuk objek yang berbeda.
+Cara kerjanya:
+method di subclass menimpa method parent.
+saat objek dipanggil lewat referensi parent, Java tetap menjalankan versi subclass.
+
+2. Karena:
+mesinMotor dan mesinTraktor adalah defaultMesin (mereka subclass).
+Dalam OOP: "object subclass IS-A object superclass"
+
+3. Override → behavior diganti
+   Overload → method ditambah variasinya\
+
+4. - Satu array bisa simpan berbagai jenis mesin
+     Tidak perlu bikin arrayMotor, arrayTraktor, dll.
+   - Pemanggilan method jadi fleksibel
+     nilaiPerforma() otomatis menyesuaikan jenis mesinnya.
+   - Kode lebih sederhana & mudah dikembangkan
+     Jika nanti ada mesinPesawat, cukup extend dari defaultMesin.
+   - Mengurangi duplikasi kode
+     Tidak perlu mengecek jenis mesin manual.
+
+5. Dynamic dispatch = pemilihan method override dilakukan saat program berjalan (runtime).

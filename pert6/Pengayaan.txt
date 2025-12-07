@@ -1,0 +1,48 @@
+Pertanyaan Refleksi
+Setelah menyelesaikan kode, jawab pertanyaan berikut:
+
+1. Apa itu abstract class dan Kenapa kita membutuhkan Abstarct class?
+2. Apa perbedaan utama antara abstract class dan class biasa dalam pemrograman berorientasi objek? 
+3. Mengapa subclass wajib mengimplementasikan semua abstract method dari parent class?
+4. Mengapa abstract method tidak boleh memiliki isi implementasi di dalam abstract class?
+5. Bagaimana abstract class dapat mendukung konsep polimorfisme, dan mengapa objek yang direferensikan melalui tipe abstract class tetap dapat menjalankan perilaku berbeda pada masing-masing subclass?
+
+Jawaban:
+1. abstract class adalah kelas dasar yang tidak bisa dibuat objeknya langsung.
+   Fungsinya buat jadi kerangka supaya semua subclass punya struktur dan perilaku dasar yang sama.
+   kenapa dibutuhkan?
+   - supaya program punya template yang jelas
+   - mencegah developer salah atau lupa membuat method penting
+   - memaksa semua jenis kendaraan mengikuti aturan yang sama (misal harus punya cara menjelajah,
+     mengisi energi, dll)
+
+2. abstract class = konsep / blueprint.
+   class biasa = objek nyata yang bisa dipakai.
+
+3. karena abstract method itu belum punya isi, alias cuma aturan.
+   contoh di kasus kamu:
+   -semua kendaraan harus bisa:
+   -mengaktifkan mesin
+   -menjelajah
+   -mengisi energi
+
+4. karena abstract method adalah deklarasi tanpa isi.
+   tujuannya:
+   - supaya subclass bebas menentukan perilakunya sendiri
+   - karena parent class tidak tahu detail spesifik tiap kendaraan
+
+5. KendaraanGalaksi k = new PesawatTempur();
+meskipun variabelnya bertipe KendaraanGalaksi (abstract),
+yang dipanggil tetap method dari PesawatTempur.
+
+kenapa?
+karena Java pakai mekanisme dynamic dispatch:
+yang menentukan method mana yang dipanggil bukan tipe variabelnya
+tapi tipe objek sebenarnya di memori
+
+jadi:
+jika objeknya PesawatTempur → jalankan versi pesawat
+jika objeknya KapalEksplorasi → jalankan versi kapal
+itulah polimorfisme:
+satu referensi (abstract class), banyak bentuk (subclass).
+kalau kamu mau, aku bisa bikinin rangkuman super singkatnya juga ya.
